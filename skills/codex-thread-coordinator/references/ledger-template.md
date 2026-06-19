@@ -80,6 +80,32 @@ Use this reference only when a long-running Codex App task needs durable state, 
 }
 ```
 
+## Recovery State
+
+Use this optional section when a Markdown ledger keeps checkpoint history in human-readable prose. Keep it short and machine-readable so recovery does not require reading the whole history.
+
+````markdown
+## Recovery State
+
+```json
+{
+  "schema": 1,
+  "ledger_id": "OBJ-20260618-example",
+  "updated_at": "2026-06-18T00:00:00+08:00",
+  "latest_checkpoint_id": "CP-0001",
+  "latest_checkpoint_at": "2026-06-18T00:00:00+08:00",
+  "checkpoint_order": "newest-first",
+  "current_phase": "preflight",
+  "next_action": "read latest checkpoint by section boundary",
+  "do_not_claim_yet": ["objective complete", "tests passing"],
+  "claim_status": "not_ready",
+  "active_threads_or_workers": []
+}
+```
+````
+
+For newest-first Markdown ledgers, put the active checkpoint in `## Current Checkpoint` and keep the newest checkpoint as the first checkpoint bullet or block in that section. Recovery agents must parse from `## Current Checkpoint` to the next `^## ` heading and use the first checkpoint record there. Do not recover from `tail -n`, `Get-Content -Tail N`, or the bottom of the file unless the ledger explicitly declares `checkpoint_order: "oldest-first"` and boundary extraction confirms that ordering.
+
 ## Checkpoint Format
 
 ```markdown

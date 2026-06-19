@@ -67,6 +67,10 @@ For repo work, prefer `docs/agent-tasks/<date>-<slug>.md` or an existing task fi
 
 No durable ledger, no long-running continuation. Update the ledger before dispatch and after every meaningful result. Recovery after compaction starts by reading the ledger, then the task contract, then the newest checkpoint. After recovery, reconcile `running`, `stale`, and closed agents or threads before any new dispatch.
 
+When recovering from a ledger, extract checkpoints by heading boundaries, not by file tail. If the ledger contains `## Current Checkpoint`, treat that section as authoritative: read from the `## Current Checkpoint` heading until the next level-2 heading (`^## `), then use the first checkpoint bullet or checkpoint block in that section as the newest checkpoint. Do not use `Get-Content -Tail N`, `tail -n`, or the bottom of the file as a shortcut for recovery; newest-first ledgers can place the newest checkpoint near the top, so tail reads may skip the active state and recover stale history.
+
+If the ledger does not contain `## Current Checkpoint`, use an explicit `latest_checkpoint`, `latest_checkpoint_id`, timestamp, checkpoint number, or declared ledger ordering. Only use the bottom of the file after boundary extraction proves the ledger is append-only oldest-first. If the newest checkpoint cannot be identified unambiguously, stop as `NEEDS_CONTEXT` instead of continuing from guessed state.
+
 Use [references/ledger-template.md](references/ledger-template.md) when a durable table or JSONL schema is needed.
 
 Minimum fields:
@@ -178,7 +182,7 @@ After any resume, interruption, side conversation boundary, or context compactio
 
 1. Read the ledger.
 2. Read the task contract.
-3. Read the newest checkpoint.
+3. Extract the newest checkpoint by section boundary. Prefer `## Current Checkpoint`; read from that heading to the next `^## ` heading and use the first checkpoint bullet or checkpoint block inside it. If there is no `## Current Checkpoint`, use explicit `latest_checkpoint`, timestamp, checkpoint number, or declared ledger ordering. Never infer the newest checkpoint from `Get-Content -Tail N`, `tail -n`, or the bottom of the file unless boundary extraction has already proven the ledger is oldest-first.
 4. Read the newest user instruction.
 5. Rebuild pending, running, completed, blocked, and stale state.
 6. Mark stale workers or visible threads before dispatching new work.
@@ -197,6 +201,7 @@ If the ledger, checkpoint, and newest user instruction conflict, the newest user
 | User sidebar pollution | Visible threads require user intent or long-lived handoff value. |
 | Unverified completion | Objective completes only after coordinator integration and fresh verification. |
 | Stale running agent | Mark `stale`, stop new dispatch if slots cannot be reconciled. |
+| Tail-read recovers stale checkpoint | Extract `## Current Checkpoint` by section boundary; never use file tail as the recovery source for newest-first ledgers. |
 
 ## Final Report Shape
 

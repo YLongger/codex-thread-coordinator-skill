@@ -7,11 +7,15 @@ When a Codex thread resumes after context compaction, interruption, or handoff, 
 1. Read the nearest applicable `AGENTS.md`.
 2. Read `docs/context/index.md` if it exists.
 3. Read `docs/agent-tasks/current.md` or the task-specific ledger.
-4. Read the newest checkpoint.
-5. Read the newest user instruction in the current thread.
-6. Reconcile `pending`, `running`, `completed`, `blocked`, and `stale` workers.
-7. Record a recovery checkpoint.
-8. Continue only after conflicts are recorded.
+4. Read the fixed task contract/header fields from the ledger.
+5. Extract the newest checkpoint by section semantics. Prefer `## Current Checkpoint`; read from that heading to the next `^## ` heading and use the first checkpoint bullet or block inside it.
+6. Do not use `tail -n`, `Get-Content -Tail`, or "last N lines" as a proxy for recovery. Tail reads can skip the active checkpoint in newest-first ledgers.
+7. Verify the extraction with checkpoint id, start/end line, or bounding section headings.
+8. If needed, read the most recent 3-5 checkpoint entries using the ledger's declared ordering.
+9. Read the newest user instruction in the current thread.
+10. Reconcile `pending`, `running`, `completed`, `blocked`, and `stale` workers.
+11. Record a recovery checkpoint.
+12. Continue only after conflicts are recorded.
 
 ## Recovery Checkpoint Example
 
@@ -27,6 +31,7 @@ When a Codex thread resumes after context compaction, interruption, or handoff, 
   - docs/agent-tasks/current.md
 - Evidence:
   - Latest checkpoint: CP-003
+  - Extracted from: `## Current Checkpoint`, lines 42-58
   - Newest user instruction: continue P0 only
 - Verification performed:
   - none, recovery checkpoint only
