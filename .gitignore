@@ -1,0 +1,28 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local secrets and runtime artifacts
+.env
+.env.*
+*.log
+*.dump
+*.dmp
+*.pcap
+*.cap
+*.zip
+*.7z
+*.rar
+
+# Local CC Switch or Codex state
+cc-switch.db
+*.sqlite
+*.sqlite3
+skill-evolver-backup-*/
+codex-thread-coordinator-skill-backups/
+
+# Python cache
+__pycache__/
+*.pyc

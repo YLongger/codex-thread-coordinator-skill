@@ -1,0 +1,3 @@
+display_name: Codex Thread Coordinator
+short_description: Coordinate Codex threads and subagents.
+default_prompt: Use codex-thread-coordinator for a long-running Codex App task that needs durable task state, thread handoff, subagents, or multi-agent audit.

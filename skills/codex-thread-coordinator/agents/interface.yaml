@@ -1,0 +1,22 @@
+name: codex-thread-coordinator
+display_name: Codex Thread Coordinator
+version: 0.1.0
+summary: Coordinate long-running Codex App tasks with durable ledgers, checkpoints, ownership, and recovery.
+inputs:
+  - name: objective
+    required: true
+    description: The concrete long-running task or coordination goal.
+  - name: done_definition
+    required: true
+    description: The evidence-backed conditions for completion.
+  - name: ledger_path
+    required: false
+    default: docs/agent-tasks/current.md
+    description: Durable task ledger path.
+outputs:
+  - name: coordination_contract
+    description: Objective, scope, non-scope, verification ladder, and blockers.
+  - name: checkpoints
+    description: Durable progress records after meaningful steps.
+  - name: final_report
+    description: Completed work, verification evidence, files changed, risks, and what cannot be claimed.
