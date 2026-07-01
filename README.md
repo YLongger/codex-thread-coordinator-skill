@@ -1,5 +1,17 @@
 # Codex Thread Coordinator Skill
 
+## 專案整理卡
+
+- 用途：Codex 長任務協調 skill，提供 checkpoint、handoff 與多代理協作工作流。
+- 可見性：public。
+- 分類：公開展示，優先級 B。
+- 目前狀態：公開 repo，可當代表作整理。
+- 下次打開先讀：先看 README 的 Install、Usage 與 Repository Layout。
+- 最小驗證：README/skill 更新後至少檢查安裝指令、檔案路徑與範例仍符合 repo 結構。
+- 風險邊界：公開文件避免混入本機私有路徑、私有 thread 內容或內部 workflow token。
+- 下一步：下次可補一個最短 demo：建立任務、記錄 checkpoint、恢復任務。
+
+
 [![English](https://img.shields.io/badge/lang-English-blue)](README.md)
 [![繁體中文](https://img.shields.io/badge/lang-%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-green)](README.zh-TW.md)
 [![简体中文](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-green)](README.zh-CN.md)
